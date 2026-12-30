@@ -63,6 +63,14 @@ jobs:
           python3 pco_events_sync.py --output-dir public --days-back 365 --days-ahead 365
           --previous "https://legacyco.github.io/the-well-events/events.json"
 
+      # Sermon list for the Sermons page, from the public YouTube feed (no key). If YouTube
+      # is down it keeps the last list, and it can never stop the events from updating.
+      - name: Pull the newest messages from YouTube
+        continue-on-error: true
+        run: >
+          python3 youtube_sermons_sync.py --channel UCTBFuMh5mWHYBPUgEADGVBQ --output-dir public
+          --previous "https://legacyco.github.io/the-well-events/sermons.json"
+
       # The Squarespace embeds load these scripts; the preview page shows all of them with live data.
       - name: Add embeds and preview page
         run: cp -r embeds preview.html public/
