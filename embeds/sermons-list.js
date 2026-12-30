@@ -21,6 +21,7 @@
   Array.prototype.forEach.call(document.querySelectorAll("[data-tw-sermons]"), function (box) {
     if (box.getAttribute("data-ready")) return;
     box.setAttribute("data-ready", "1");
+    box.style.paddingBottom = "clamp(40px,6vw,72px)";
     var count = parseInt(box.getAttribute("data-count"), 10) || 10;
     fetch(FEED, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
       if (!d.sermons || !d.sermons.length) throw new Error("empty");
